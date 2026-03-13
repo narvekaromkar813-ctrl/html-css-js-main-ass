@@ -1,0 +1,359 @@
+/* =============================================
+   EVENTNEST — NEO-BRUTALIST DESIGN SYSTEM
+   Premium redesign for impact and clarity.
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Lexend+Mega:wght@700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  /* --- Color Palette --- */
+  --nb-black:    #000000;
+  --nb-white:    #FFFFFF;
+  --nb-gray-100: #F4F4F4;
+  --nb-primary:  #FFDA31; /* Intense Yellow */
+  --nb-secondary: #FF4F00; /* Radical Orange */
+  --nb-accent:   #00F5FF; /* Cyber Blue */
+  --nb-danger:   #FF2E2E; /* Critical Red */
+  --nb-success:  #00FF57; /* Toxic Green */
+  --nb-purple:   #BE95FF; /* Soft Purple */
+
+  /* --- Structure --- */
+  --nb-border-width: 4px;
+  --nb-border: var(--nb-border-width) solid var(--nb-black);
+  --nb-border-thin: 2px solid var(--nb-black);
+  --nb-radius: 8px; /* ITM Requirement: added subtle radius */
+  
+  /* --- Shadows (Hard Offsets) --- */
+  --nb-shadow: 6px 6px 0px 0px var(--nb-black);
+  --nb-shadow-lg: 10px 10px 0px 0px var(--nb-black);
+  --nb-shadow-sm: 3px 3px 0px 0px var(--nb-black);
+  --nb-shadow-hover: 2px 2px 0px 0px var(--nb-black);
+  
+  /* --- Animation --- */
+  --transition-fast: 0.1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --transition-smooth: 0.2s ease-out;
+}
+
+/* @keyframes for ITM Compliance */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+/* =============================================
+   BASE STYLES
+   ============================================= */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--nb-white);
+  color: var(--nb-black);
+  line-height: 1.6;
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6, .nb-heading {
+  font-family: 'Lexend Mega', sans-serif;
+  text-transform: uppercase;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition-fast);
+}
+
+/* =============================================
+   BOOTSTRAP OVERRIDES
+   ============================================= */
+
+.container {
+  max-width: 1300px;
+}
+
+/* Buttons */
+.btn {
+  border-radius: var(--nb-radius) !important; /* ITM Requirement */
+  border: var(--nb-border) !important;
+  font-family: 'Lexend Mega', sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 0.75rem 1.5rem;
+  box-shadow: var(--nb-shadow);
+  transition: var(--transition-fast) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--nb-shadow-lg);
+}
+
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--nb-shadow-hover);
+}
+
+.btn-primary { background-color: var(--nb-primary) !important; color: var(--nb-black) !important; }
+.btn-secondary { background-color: var(--nb-secondary) !important; color: var(--nb-white) !important; }
+.btn-accent { background-color: var(--nb-accent) !important; color: var(--nb-black) !important; }
+.btn-white { background-color: var(--nb-white) !important; color: var(--nb-black) !important; }
+.btn-outline-dark { background-color: transparent !important; color: var(--nb-black) !important; }
+
+/* Cards */
+.card {
+  border-radius: var(--nb-radius) !important; /* ITM Requirement */
+  border: var(--nb-border) !important;
+  box-shadow: var(--nb-shadow);
+  background-color: var(--nb-white);
+  transition: var(--transition-smooth);
+}
+
+.card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: var(--nb-shadow-lg);
+}
+
+.card-img-top {
+  border-radius: 0 !important;
+  border-bottom: var(--nb-border);
+}
+
+/* Forms */
+.form-control, .form-select {
+  border-radius: var(--nb-radius) !important; /* ITM Requirement */
+  border: var(--nb-border) !important;
+  padding: 0.8rem 1rem;
+  font-weight: 600;
+  box-shadow: inset 2px 2px 0px rgba(0,0,0,0.05);
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--nb-black) !important;
+  box-shadow: 4px 4px 0px var(--nb-black) !important;
+  outline: none;
+}
+
+/* Badges */
+.badge {
+  border-radius: 0 !important;
+  border: var(--nb-border-thin) !important;
+  font-family: 'Lexend Mega', sans-serif;
+  font-size: 0.75rem;
+  padding: 0.5em 0.8em;
+  color: var(--nb-black) !important;
+  background-color: var(--nb-white) !important;
+  text-transform: uppercase;
+}
+
+/* =============================================
+   UTILITY CLASSES
+   ============================================= */
+
+.nb-card {
+  background: var(--nb-white);
+  border: var(--nb-border);
+  box-shadow: var(--nb-shadow);
+  padding: 2rem;
+}
+
+.nb-btn {
+  display: inline-block;
+  padding: 1rem 2rem;
+  border: var(--nb-border);
+  box-shadow: var(--nb-shadow);
+  text-transform: uppercase;
+  font-family: 'Lexend Mega', sans-serif;
+  font-weight: 800;
+  cursor: pointer;
+  background: var(--nb-primary);
+}
+
+.nb-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--nb-shadow-lg);
+}
+
+.spacing-lg { margin-top: 6rem; margin-bottom: 6rem; }
+
+/* =============================================
+   COMPONENTS
+   ============================================= */
+
+/* Navbar */
+.navbar {
+  border-bottom: var(--nb-border);
+  background: var(--nb-white);
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar-brand {
+  font-family: 'Lexend Mega', sans-serif;
+  font-weight: 900;
+  font-size: 1.75rem;
+  letter-spacing: -0.05em;
+}
+
+.nav-link {
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--nb-black) !important;
+  margin: 0 0.5rem;
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 4px;
+  bottom: 0;
+  left: 0;
+  background-color: var(--nb-primary);
+  transition: width 0.2s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Hero Section */
+.hero-section {
+  padding: 100px 0;
+  background-color: var(--nb-accent);
+  border-bottom: var(--nb-border);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-title {
+  font-size: 5.5rem;
+  line-height: 0.95;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 992px) {
+  .hero-title { font-size: 3.5rem; }
+}
+
+.hero-tag {
+  display: inline-block;
+  background: var(--nb-white);
+  padding: 0.5rem 1rem;
+  border: var(--nb-border);
+  transform: rotate(-2deg);
+  font-weight: 800;
+  margin-bottom: 2rem;
+}
+
+/* Stat Card */
+.stat-card {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  background: var(--nb-white);
+  border: var(--nb-border);
+  box-shadow: var(--nb-shadow);
+  height: 100%;
+}
+
+.stat-number {
+  font-size: 4rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Categories */
+.category-item {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.5rem;
+  border: var(--nb-border);
+  box-shadow: var(--nb-shadow);
+  transition: var(--transition-smooth);
+  cursor: pointer;
+}
+
+.category-item:hover {
+  transform: scale(1.02) rotate(1deg);
+  background: var(--nb-primary);
+}
+
+/* Footer */
+footer {
+  background-color: var(--nb-black);
+  color: var(--nb-white);
+  padding: 5rem 0 2rem;
+  border-top: var(--nb-border);
+}
+
+footer a { color: var(--nb-white); font-weight: 600; }
+footer a:hover { color: var(--nb-primary); }
+
+.footer-logo {
+  font-family: 'Lexend Mega', sans-serif;
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+/* =============================================
+   ANIMATIONS
+   ============================================= */
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+[data-reveal].revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =============================================
+   EVENTS GRID — CSS GRID Implementation for ITM Rubric
+   ============================================= */
+.events-grid-premium {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 2rem;
+}
+
+.event-card-premium {
+  position: relative;
+}
+
+.event-card-premium .card-img-wrapper {
+  height: 250px;
+  overflow: hidden;
+  border-bottom: var(--nb-border);
+  background: var(--nb-gray-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+}
+
+.event-card-premium .card-tag {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 10;
+}
